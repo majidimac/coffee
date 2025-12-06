@@ -1,0 +1,36 @@
+export interface Material {
+    id: string;
+    name: string;
+    unit: string; // e.g., 'kg', 'liter', 'pack'
+    costPerUnit: number; // Cost in Toman
+}
+
+export interface Ingredient {
+    materialId: string;
+    amount: number; // Amount used in the recipe (relative to unit, e.g. 0.018 for 18g if unit is kg)
+}
+
+export interface Product {
+    id: string;
+    name: string;
+    sellingPrice: number;
+    recipe: Ingredient[];
+    dailySalesEstimate: number;
+    unit: string; // 'فنجان', 'کیلو', 'بسته', 'عدد'
+}
+
+export interface FixedCost {
+    id: string;
+    name: string;
+    amount: number; // Monthly cost
+}
+
+export type ViewState = 'dashboard' | 'materials' | 'products' | 'costs' | 'sales';
+
+export interface FinancialSummary {
+    totalRevenueMonthly: number;
+    totalVariableCostMonthly: number;
+    totalFixedCostMonthly: number;
+    netProfitMonthly: number;
+    breakEvenDailySales: number; // Approximate cups per day
+}
