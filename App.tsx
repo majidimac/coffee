@@ -8,15 +8,36 @@ import { ProductsView } from './components/ProductsView';
 import { FixedCostsView } from './components/FixedCostsView';
 import { SalesInputView } from './components/SalesInputView';
 
+/**
+ * The main application component.
+ * Manages the overall state and renders different views based on user interaction.
+ * @returns {JSX.Element} The rendered application.
+ */
 export default function App() {
+    /**
+     * @state {ViewState} view - The current view being displayed.
+     * @state {boolean} mobileMenuOpen - Whether the mobile menu is open.
+     */
     const [view, setView] = useState<ViewState>('dashboard');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    // Central State
+    /**
+     * @state {Material[]} materials - The list of raw materials.
+     * @state {Product[]} products - The list of products on the menu.
+     * @state {FixedCost[]} fixedCosts - The list of monthly fixed costs.
+     */
     const [materials, setMaterials] = useState<Material[]>(INITIAL_MATERIALS);
     const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
     const [fixedCosts, setFixedCosts] = useState<FixedCost[]>(INITIAL_FIXED_COSTS);
 
+    /**
+     * A reusable navigation item component.
+     * @param {object} props - The component props.
+     * @param {ViewState} props.id - The view state to switch to on click.
+     * @param {any} props.icon - The icon component to display.
+     * @param {string} props.label - The text label for the navigation item.
+     * @returns {JSX.Element} The rendered navigation item.
+     */
     const NavItem = ({ id, icon: Icon, label }: { id: ViewState, icon: any, label: string }) => (
         <button 
             onClick={() => { setView(id); setMobileMenuOpen(false); }}

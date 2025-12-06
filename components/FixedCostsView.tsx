@@ -2,20 +2,38 @@ import React, { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { FixedCost } from '../types';
 
+/**
+ * @interface Props
+ * @property {FixedCost[]} costs - The list of fixed costs.
+ * @property {React.Dispatch<React.SetStateAction<FixedCost[]>>} setCosts - The function to update the fixed costs list.
+ */
 interface Props {
     costs: FixedCost[];
     setCosts: React.Dispatch<React.SetStateAction<FixedCost[]>>;
 }
 
+/**
+ * The FixedCostsView component.
+ * Displays a view for managing fixed costs.
+ * @param {Props} props - The component props.
+ * @returns {JSX.Element} The rendered fixed costs view.
+ */
 export const FixedCostsView: React.FC<Props> = ({ costs, setCosts }) => {
     const [newCost, setNewCost] = useState<Partial<FixedCost>>({ name: '', amount: 0 });
 
+    /**
+     * Handles adding a new fixed cost.
+     */
     const handleAdd = () => {
         if (!newCost.name || !newCost.amount) return;
         setCosts([...costs, { id: Date.now().toString(), name: newCost.name, amount: Number(newCost.amount) }]);
         setNewCost({ name: '', amount: 0 });
     };
 
+    /**
+     * Handles deleting a fixed cost.
+     * @param {string} id - The ID of the fixed cost to delete.
+     */
     const handleDelete = (id: string) => {
         setCosts(costs.filter(c => c.id !== id));
     };

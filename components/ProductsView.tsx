@@ -3,18 +3,34 @@ import { Plus, Trash2, ChevronDown, ChevronUp, Sparkles, ShoppingBag } from 'luc
 import { Product, Material } from '../types';
 import { getPriceSuggestion } from '../services/geminiService';
 
+/**
+ * @interface Props
+ * @property {Product[]} products - The list of products.
+ * @property {React.Dispatch<React.SetStateAction<Product[]>>} setProducts - The function to update the products list.
+ * @property {Material[]} materials - The list of available materials.
+ */
 interface Props {
     products: Product[];
     setProducts: React.Dispatch<React.SetStateAction<Product[]>>;
     materials: Material[];
 }
 
+/**
+ * The ProductsView component.
+ * Displays a view for managing products, including their recipes and pricing.
+ * @param {Props} props - The component props.
+ * @returns {JSX.Element} The rendered products view.
+ */
 export const ProductsView: React.FC<Props> = ({ products, setProducts, materials }) => {
     const [expandedId, setExpandedId] = useState<string | null>(null);
     const [suggestion, setSuggestion] = useState<string>('');
     const [loadingSuggestion, setLoadingSuggestion] = useState(false);
 
-    // Helper to calculate cost of a single product based on its recipe
+    /**
+     * Calculates the cost of a single product based on its recipe.
+     * @param {Product} product - The product to calculate the cost for.
+     * @returns {number} The calculated cost.
+     */
     const calculateProductCost = (product: Product) => {
         return product.recipe.reduce((total, ing) => {
             const mat = materials.find(m => m.id === ing.materialId);
@@ -22,6 +38,10 @@ export const ProductsView: React.FC<Props> = ({ products, setProducts, materials
         }, 0);
     };
 
+    /**
+     * Fetches a price suggestion from the AI service.
+     * @param {Product} product - The product to get a suggestion for.
+     */
     const handleSuggestion = async (product: Product) => {
         setLoadingSuggestion(true);
         setSuggestion('');
@@ -31,6 +51,13 @@ export const ProductsView: React.FC<Props> = ({ products, setProducts, materials
         setLoadingSuggestion(false);
     };
 
+    /**
+     * Updates an ingredient in a product's recipe.
+     * @param {string} productId - The ID of the product to update.
+     * @param {number} ingIdx - The index of the ingredient to update.
+     * @param {'amount' | 'materialId'} field - The field to update.
+     * @param {any} value - The new value.
+     */
     const updateIngredient = (productId: string, ingIdx: number, field: 'amount' | 'materialId', value: any) => {
         setProducts(products.map(p => {
             if (p.id !== productId) return p;
@@ -40,6 +67,10 @@ export const ProductsView: React.FC<Props> = ({ products, setProducts, materials
         }));
     };
 
+    /**
+     * Adds a new ingredient to a product's recipe.
+     * @param {string} productId - The ID of the product to add an ingredient to.
+     */
     const addIngredient = (productId: string) => {
         setProducts(products.map(p => {
             if (p.id !== productId) return p;
@@ -47,6 +78,11 @@ export const ProductsView: React.FC<Props> = ({ products, setProducts, materials
         }));
     };
 
+    /**
+     * Removes an ingredient from a product's recipe.
+     * @param {string} productId - The ID of the product to remove an ingredient from.
+     * @param {number} ingIdx - The index of the ingredient to remove.
+     */
     const removeIngredient = (productId: string, ingIdx: number) => {
         setProducts(products.map(p => {
             if (p.id !== productId) return p;
@@ -54,6 +90,9 @@ export const ProductsView: React.FC<Props> = ({ products, setProducts, materials
         }));
     };
     
+    /**
+     * Adds a new, empty product to the list.
+     */
     const addNewProduct = () => {
         const id = Date.now().toString();
         setProducts([...products, {
@@ -67,6 +106,9 @@ export const ProductsView: React.FC<Props> = ({ products, setProducts, materials
         setExpandedId(id);
     }
 
+    /**
+     * Adds a new retail product to the list.
+     */
     const addRetailProduct = () => {
         const id = Date.now().toString();
         // Try to find a coffee material, otherwise first material
@@ -83,6 +125,10 @@ export const ProductsView: React.FC<Props> = ({ products, setProducts, materials
         setExpandedId(id);
     }
 
+    /**
+     * Deletes a product from the list.
+     * @param {string} id - The ID of the product to delete.
+     */
     const deleteProduct = (id: string) => {
         setProducts(products.filter(p => p.id !== id));
         if (expandedId === id) setExpandedId(null);
