@@ -4,6 +4,13 @@ import { Product, Material, FixedCost } from "../types";
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 const modelName = 'gemini-2.5-flash';
 
+/**
+ * Gets a price suggestion from the Gemini AI model.
+ * @param {string} productName - The name of the product.
+ * @param {number} costPrice - The cost price of the product.
+ * @param {Product[]} allProducts - The list of all products.
+ * @returns {Promise<string>} A promise that resolves to the price suggestion.
+ */
 export const getPriceSuggestion = async (
     productName: string, 
     costPrice: number, 
@@ -32,6 +39,14 @@ export const getPriceSuggestion = async (
     }
 };
 
+/**
+ * Gets a business analysis from the Gemini AI model.
+ * @param {Product[]} products - The list of products.
+ * @param {Material[]} materials - The list of materials.
+ * @param {FixedCost[]} fixedCosts - The list of fixed costs.
+ * @param {{ revenue: number; cost: number; profit: number; fixed: number }} summary - The financial summary.
+ * @returns {Promise<string>} A promise that resolves to the business analysis.
+ */
 export const getBusinessAnalysis = async (
     products: Product[],
     materials: Material[],

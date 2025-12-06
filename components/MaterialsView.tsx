@@ -2,15 +2,29 @@ import React, { useState } from 'react';
 import { Plus, Trash2, Edit2 } from 'lucide-react';
 import { Material } from '../types';
 
+/**
+ * @interface Props
+ * @property {Material[]} materials - The list of materials.
+ * @property {React.Dispatch<React.SetStateAction<Material[]>>} setMaterials - The function to update the materials list.
+ */
 interface Props {
     materials: Material[];
     setMaterials: React.Dispatch<React.SetStateAction<Material[]>>;
 }
 
+/**
+ * The MaterialsView component.
+ * Displays a view for managing materials, including adding, updating, and deleting them.
+ * @param {Props} props - The component props.
+ * @returns {JSX.Element} The rendered materials view.
+ */
 export const MaterialsView: React.FC<Props> = ({ materials, setMaterials }) => {
     const [isEditing, setIsEditing] = useState<string | null>(null);
     const [newMaterial, setNewMaterial] = useState<Partial<Material>>({ name: '', unit: '', costPerUnit: 0 });
 
+    /**
+     * Handles adding a new material.
+     */
     const handleAdd = () => {
         if (!newMaterial.name || !newMaterial.unit || !newMaterial.costPerUnit) return;
         const id = Date.now().toString();
@@ -18,10 +32,20 @@ export const MaterialsView: React.FC<Props> = ({ materials, setMaterials }) => {
         setNewMaterial({ name: '', unit: '', costPerUnit: 0 });
     };
 
+    /**
+     * Handles deleting a material.
+     * @param {string} id - The ID of the material to delete.
+     */
     const handleDelete = (id: string) => {
         setMaterials(materials.filter(m => m.id !== id));
     };
 
+    /**
+     * Handles updating a material.
+     * @param {string} id - The ID of the material to update.
+     * @param {keyof Material} field - The field to update.
+     * @param {string | number} value - The new value.
+     */
     const handleUpdate = (id: string, field: keyof Material, value: string | number) => {
         setMaterials(materials.map(m => m.id === id ? { ...m, [field]: value } : m));
     };

@@ -1,5 +1,10 @@
 import { Material, Product, FixedCost } from './types';
 
+/**
+ * This file contains the initial data for the application.
+ * This data is used to populate the state when the application is first loaded.
+ */
+
 export const INITIAL_MATERIALS: Material[] = [
     { id: 'm1', name: 'دانه قهوه (عربیکا)', unit: 'کیلوگرم', costPerUnit: 800000 },
     { id: 'm2', name: 'شیر پرچرب', unit: 'لیتر', costPerUnit: 35000 },

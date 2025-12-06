@@ -4,13 +4,29 @@ import { Product, FixedCost, Material } from '../types';
 import { Brain, DollarSign, AlertTriangle, CheckCircle } from 'lucide-react';
 import { getBusinessAnalysis } from '../services/geminiService';
 
+/**
+ * @interface Props
+ * @property {Product[]} products - The list of products.
+ * @property {FixedCost[]} fixedCosts - The list of fixed costs.
+ * @property {Material[]} materials - The list of materials.
+ */
 interface Props {
     products: Product[];
     fixedCosts: FixedCost[];
     materials: Material[];
 }
 
+/**
+ * The Dashboard component.
+ * Displays a dashboard with financial calculations, charts, and AI-powered business analysis.
+ * @param {Props} props - The component props.
+ * @returns {JSX.Element} The rendered dashboard.
+ */
 export const Dashboard: React.FC<Props> = ({ products, fixedCosts, materials }) => {
+    /**
+     * @state {string} aiAnalysis - The AI-generated business analysis.
+     * @state {boolean} analyzing - Whether the AI analysis is in progress.
+     */
     const [aiAnalysis, setAiAnalysis] = useState<string>('');
     const [analyzing, setAnalyzing] = useState(false);
 

@@ -1,13 +1,29 @@
 import React from 'react';
 import { Product } from '../types';
 
+/**
+ * @interface Props
+ * @property {Product[]} products - The list of products.
+ * @property {React.Dispatch<React.SetStateAction<Product[]>>} setProducts - The function to update the products list.
+ */
 interface Props {
     products: Product[];
     setProducts: React.Dispatch<React.SetStateAction<Product[]>>;
 }
 
+/**
+ * The SalesInputView component.
+ * Displays a view for inputting daily sales estimates for each product.
+ * @param {Props} props - The component props.
+ * @returns {JSX.Element} The rendered sales input view.
+ */
 export const SalesInputView: React.FC<Props> = ({ products, setProducts }) => {
 
+    /**
+     * Handles updating the daily sales estimate for a product.
+     * @param {string} id - The ID of the product to update.
+     * @param {number} val - The new daily sales estimate.
+     */
     const handleUpdate = (id: string, val: number) => {
         setProducts(products.map(p => p.id === id ? { ...p, dailySalesEstimate: val } : p));
     };
